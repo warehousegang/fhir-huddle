@@ -1,0 +1,1765 @@
+{
+  "resourceType": "Bundle",
+  "id": "demo-huddle-2027-01-04",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:Practitioner-pr1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr1",
+        "name": [
+          {
+            "family": "Sample",
+            "given": [
+              "Fable"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Practitioner-pr2",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr2",
+        "name": [
+          {
+            "family": "Example",
+            "given": [
+              "Quill"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Practitioner-pr3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr3",
+        "name": [
+          {
+            "family": "Mock",
+            "given": [
+              "Ember"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt01",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt01",
+        "name": [
+          {
+            "family": "Testcora",
+            "given": [
+              "Lio"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1954-07-19"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt01-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt01-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt01"
+        },
+        "period": {
+          "start": "2026-08-24T09:00:00Z",
+          "end": "2026-08-24T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt01-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt01-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt01"
+        },
+        "period": {
+          "start": "2026-09-15T09:00:00Z",
+          "end": "2026-09-15T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0439",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt01",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt01",
+        "status": "booked",
+        "start": "2027-01-04T08:00:00Z",
+        "end": "2027-01-04T08:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt01"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr1"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt02",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt02",
+        "name": [
+          {
+            "family": "Testcove",
+            "given": [
+              "Cass"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1956-09-27"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt02-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt02-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt02"
+        },
+        "period": {
+          "start": "2026-09-30T09:00:00Z",
+          "end": "2026-09-30T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt02",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt02",
+        "status": "booked",
+        "start": "2027-01-04T08:00:00Z",
+        "end": "2027-01-04T08:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt02"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr2"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt03",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt03",
+        "name": [
+          {
+            "family": "Demoson6",
+            "given": [
+              "Tala"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1958-06-29"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt03-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt03-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt03"
+        },
+        "period": {
+          "start": "2026-08-21T09:00:00Z",
+          "end": "2026-08-21T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt03-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt03-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt03"
+        },
+        "period": {
+          "start": "2025-09-25T09:00:00Z",
+          "end": "2025-09-25T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0439",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt03-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt03-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt03"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-obs-pt03-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pt03-a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt03"
+        },
+        "effectiveDateTime": "2026-10-31T08:00:00Z",
+        "valueQuantity": {
+          "value": 6.6,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt03",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt03",
+        "status": "booked",
+        "start": "2027-01-04T09:00:00Z",
+        "end": "2027-01-04T09:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt03"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr3"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt04",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt04",
+        "name": [
+          {
+            "family": "Testcomb",
+            "given": [
+              "Oren"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1951-05-25"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt04-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt04-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt04"
+        },
+        "period": {
+          "start": "2026-11-10T09:00:00Z",
+          "end": "2026-11-10T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt04-emer",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt04-emer",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "subject": {
+          "reference": "Patient/pt04"
+        },
+        "period": {
+          "start": "2026-11-28T09:00:00Z",
+          "end": "2026-11-28T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt04-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt04-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt04"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt04",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt04",
+        "status": "booked",
+        "start": "2027-01-04T10:00:00Z",
+        "end": "2027-01-04T10:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt04"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr1"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt05",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt05",
+        "name": [
+          {
+            "family": "Testcorn",
+            "given": [
+              "Tala"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1960-05-15"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt05-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt05-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt05"
+        },
+        "period": {
+          "start": "2026-08-14T09:00:00Z",
+          "end": "2026-08-14T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt05-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt05-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt05"
+        },
+        "period": {
+          "start": "2026-08-25T09:00:00Z",
+          "end": "2026-08-25T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0439",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt05-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt05-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt05"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-obs-pt05-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pt05-a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt05"
+        },
+        "effectiveDateTime": "2026-01-28T08:00:00Z",
+        "valueQuantity": {
+          "value": 8.7,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt05",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt05",
+        "status": "booked",
+        "start": "2027-01-04T10:00:00Z",
+        "end": "2027-01-04T10:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt05"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr2"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt06",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt06",
+        "name": [
+          {
+            "family": "Demoson3",
+            "given": [
+              "Rey"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1945-10-13"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt06-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt06-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt06"
+        },
+        "period": {
+          "start": "2026-10-18T09:00:00Z",
+          "end": "2026-10-18T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt06-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt06-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt06"
+        },
+        "period": {
+          "start": "2025-10-17T09:00:00Z",
+          "end": "2025-10-17T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0438",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt06-imp",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt06-imp",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt06"
+        },
+        "period": {
+          "start": "2026-10-22T09:00:00Z",
+          "end": "2026-10-22T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt06",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt06",
+        "status": "booked",
+        "start": "2027-01-04T11:00:00Z",
+        "end": "2027-01-04T11:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt06"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr3"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt07",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt07",
+        "name": [
+          {
+            "family": "Testcord",
+            "given": [
+              "Odel"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1967-10-01"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt07-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt07-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt07"
+        },
+        "period": {
+          "start": "2026-11-22T09:00:00Z",
+          "end": "2026-11-22T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt07-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt07-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt07"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-obs-pt07-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pt07-a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt07"
+        },
+        "effectiveDateTime": "2026-11-29T08:00:00Z",
+        "valueQuantity": {
+          "value": 7.5,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt07",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt07",
+        "status": "booked",
+        "start": "2027-01-04T12:00:00Z",
+        "end": "2027-01-04T12:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt07"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr1"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt08",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt08",
+        "name": [
+          {
+            "family": "Testcony",
+            "given": [
+              "Dov"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1964-08-15"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt08-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt08-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt08"
+        },
+        "period": {
+          "start": "2026-10-04T09:00:00Z",
+          "end": "2026-10-04T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt08-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt08-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt08"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt08",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt08",
+        "status": "booked",
+        "start": "2027-01-04T12:00:00Z",
+        "end": "2027-01-04T12:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt08"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr2"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt09",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt09",
+        "name": [
+          {
+            "family": "Demoson4",
+            "given": [
+              "Neve"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1981-09-29"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt09-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt09-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt09"
+        },
+        "period": {
+          "start": "2026-12-04T09:00:00Z",
+          "end": "2026-12-04T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt09",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt09",
+        "status": "booked",
+        "start": "2027-01-04T13:00:00Z",
+        "end": "2027-01-04T13:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt09"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr3"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt10",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt10",
+        "name": [
+          {
+            "family": "Testcole",
+            "given": [
+              "Ansel"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1988-06-30"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt10-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt10-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt10"
+        },
+        "period": {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt10-emer",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt10-emer",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "subject": {
+          "reference": "Patient/pt10"
+        },
+        "period": {
+          "start": "2026-12-25T09:00:00Z",
+          "end": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt10",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt10",
+        "status": "booked",
+        "start": "2027-01-04T14:00:00Z",
+        "end": "2027-01-04T14:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt10"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr1"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt11",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt11",
+        "name": [
+          {
+            "family": "Demoson8",
+            "given": [
+              "Neve"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1974-10-11"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt11-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt11-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt11"
+        },
+        "period": {
+          "start": "2026-09-21T09:00:00Z",
+          "end": "2026-09-21T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt11",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt11",
+        "status": "booked",
+        "start": "2027-01-04T14:00:00Z",
+        "end": "2027-01-04T14:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt11"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr2"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt12",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt12",
+        "name": [
+          {
+            "family": "Demoson1",
+            "given": [
+              "Ansel"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1959-07-27"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt12-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt12-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt12"
+        },
+        "period": {
+          "start": "2026-09-11T09:00:00Z",
+          "end": "2026-09-11T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt12-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt12-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt12"
+        },
+        "period": {
+          "start": "2026-05-06T09:00:00Z",
+          "end": "2026-05-06T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0438",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt12-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt12-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt12"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-obs-pt12-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pt12-a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt12"
+        },
+        "effectiveDateTime": "2026-12-04T08:00:00Z",
+        "valueQuantity": {
+          "value": 8.4,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Appointment-appt-pt12",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-pt12",
+        "status": "booked",
+        "start": "2027-01-04T15:00:00Z",
+        "end": "2027-01-04T15:30:00Z",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/pt12"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/pr3"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt13",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt13",
+        "name": [
+          {
+            "family": "Testcosk",
+            "given": [
+              "Lio"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1955-10-10"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt13-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt13-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt13"
+        },
+        "period": {
+          "start": "2026-09-06T09:00:00Z",
+          "end": "2026-09-06T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt14",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt14",
+        "name": [
+          {
+            "family": "Testcold",
+            "given": [
+              "Oren"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1962-08-11"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt14-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt14-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt14"
+        },
+        "period": {
+          "start": "2026-11-06T09:00:00Z",
+          "end": "2026-11-06T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt15",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt15",
+        "name": [
+          {
+            "family": "Demoson2",
+            "given": [
+              "Pia"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1949-08-14"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt15-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt15-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt15"
+        },
+        "period": {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt15-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt15-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt15"
+        },
+        "period": {
+          "start": "2026-10-03T09:00:00Z",
+          "end": "2026-10-03T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0439",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt15-imp",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt15-imp",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/pt15"
+        },
+        "period": {
+          "start": "2026-12-28T09:00:00Z",
+          "end": "2026-12-28T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt16",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt16",
+        "name": [
+          {
+            "family": "Demoson9",
+            "given": [
+              "Mira"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1971-05-09"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt16-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt16-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt16"
+        },
+        "period": {
+          "start": "2026-10-15T09:00:00Z",
+          "end": "2026-10-15T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt16-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt16-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt16"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt17",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt17",
+        "name": [
+          {
+            "family": "Demoson7",
+            "given": [
+              "Teo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1977-08-24"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt17-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt17-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt17"
+        },
+        "period": {
+          "start": "2026-10-19T09:00:00Z",
+          "end": "2026-10-19T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt18",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt18",
+        "name": [
+          {
+            "family": "Testcoft",
+            "given": [
+              "Neve"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1993-09-17"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt18-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt18-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt18"
+        },
+        "period": {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt19",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt19",
+        "name": [
+          {
+            "family": "Demoson5",
+            "given": [
+              "Milo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1957-08-23"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt19-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt19-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt19"
+        },
+        "period": {
+          "start": "2026-11-17T09:00:00Z",
+          "end": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt19-awv",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt19-awv",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt19"
+        },
+        "period": {
+          "start": "2025-10-24T09:00:00Z",
+          "end": "2025-10-24T10:00:00Z"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                "code": "G0439",
+                "display": "Annual Wellness Visit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt19-emer",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt19-emer",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "subject": {
+          "reference": "Patient/pt19"
+        },
+        "period": {
+          "start": "2026-12-02T09:00:00Z",
+          "end": "2026-12-02T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-cond-pt19-dm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-pt19-dm",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt19"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-obs-pt19-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pt19-a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt19"
+        },
+        "effectiveDateTime": "2026-11-27T08:00:00Z",
+        "valueQuantity": {
+          "value": 9.4,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Patient-pt20",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt20",
+        "name": [
+          {
+            "family": "Demoson10",
+            "given": [
+              "Ines"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1985-06-05"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Encounter-enc-pt20-office",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-pt20-office",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/pt20"
+        },
+        "period": {
+          "start": "2026-11-24T09:00:00Z",
+          "end": "2026-11-24T10:00:00Z"
+        }
+      }
+    }
+  ]
+}
