@@ -1,0 +1,31 @@
+[
+  {
+    "id": "awv_due",
+    "version": 1,
+    "name": "Annual Wellness Visit due",
+    "type": "age_without_encounter_code",
+    "action": "Schedule Annual Wellness Visit",
+    "min_age": 65,
+    "hcpcs_codes": ["G0438", "G0439"],
+    "lookback_months": 12
+  },
+  {
+    "id": "a1c_overdue",
+    "version": 1,
+    "name": "HbA1c overdue for diabetes",
+    "type": "condition_without_observation",
+    "action": "Order HbA1c",
+    "icd10_prefix": "E11",
+    "loinc_code": "4548-4",
+    "lookback_months": 6
+  },
+  {
+    "id": "recent_acute_visit",
+    "version": 1,
+    "name": "Acute visit since last office visit",
+    "type": "acute_after_ambulatory",
+    "action": "Review discharge and call patient",
+    "acute_classes": ["EMER", "IMP"],
+    "ambulatory_class": "AMB"
+  }
+]

@@ -46,6 +46,17 @@ CREATE TABLE IF NOT EXISTS encounters (
     end_time    TEXT,
     hcpcs_codes TEXT NOT NULL DEFAULT '[]'  -- JSON list of HCPCS type codes
 );
+CREATE TABLE IF NOT EXISTS huddle_items (
+    huddle_date    TEXT NOT NULL,
+    appointment_id TEXT NOT NULL,
+    patient_id     TEXT NOT NULL,
+    rule_id        TEXT NOT NULL,
+    rule_version   INTEGER NOT NULL,
+    action         TEXT NOT NULL,
+    status         TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
+    done_at        TEXT,
+    PRIMARY KEY (huddle_date, appointment_id, rule_id)
+);
 """
 
 
