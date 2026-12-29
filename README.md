@@ -20,8 +20,38 @@ which the page selects by default.
 
 ## Architecture
 
-```text
-FHIR JSON -> raw table -> clinical tables -> rules -> huddle_items -> API -> board
+```mermaid
+flowchart LR
+    subgraph SRC ["Source"]
+        SEED["make seed"]
+        BUNDLE["FHIR R4 Bundle (synthetic)"]
+    end
+    subgraph INGEST ["Ingest"]
+        LOAD["scripts/load.py"]
+        RAW[("raw_fhir_resources")]
+        NORM["normalize"]
+        CLIN[("clinical tables")]
+    end
+    subgraph RULES ["Rules"]
+        CFG["rules/care_gaps.json (versioned)"]
+        ENGINE["rules engine (app/rules.py)"]
+        ITEMS[("huddle_items")]
+    end
+    subgraph SERVE ["Serve"]
+        API["FastAPI: GET /huddle, POST /items/{id}/done"]
+        BOARD["huddle board (app/static/)"]
+    end
+    SEED --> BUNDLE
+    BUNDLE --> LOAD
+    LOAD -->|"kept as received"| RAW
+    RAW --> NORM
+    RAW -. "re-run without calling the EHR" .-> NORM
+    NORM --> CLIN
+    CLIN --> ENGINE
+    CFG --> ENGINE
+    ENGINE --> ITEMS
+    ITEMS --> API
+    API --> BOARD
 ```
 
 Each step is described in [docs/architecture.md](docs/architecture.md).
