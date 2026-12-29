@@ -1,21 +1,110 @@
-body {
-  font-family: system-ui, sans-serif;
-  font-size: 16px;
-  margin: 1.5rem auto;
-  max-width: 1100px;
-  padding: 0 1rem;
-  color: #1a1a1a;
+:root {
+  --page: #f6f7f9;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #52606d;
+  --border: #e4e7eb;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f2;
+  --done: #2f6b3f;
+  --done-bg: #eef6f0;
+  --indigo: #3730a3;
+  --indigo-bg: #e0e7ff;
+  --amber: #8a4b00;
+  --amber-bg: #fef0c7;
+  --red: #b42318;
+  --red-bg: #fee4e2;
+  --gray: #3e4c59;
+  --gray-bg: #e4e7eb;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-header { display: flex; justify-content: space-between; align-items: center; }
-h1 { font-size: 1.75rem; margin: 0; }
-input[type="date"] { font-size: 1rem; padding: 0.25rem 0.5rem; }
-#summary { font-size: 1.125rem; font-weight: 600; margin: 1rem 0; }
-#error { background: #fde8e8; border: 1px solid #b00020; color: #7a0014; padding: 0.75rem 1rem; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #ddd; vertical-align: top; }
-th { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; background: #f3f3f3; }
-.gap { display: inline-block; background: #fff3cd; border: 1px solid #b58900; border-radius: 4px; padding: 0 0.4rem; margin: 0 0.25rem 0.25rem 0; }
-.none { color: #2e6b2e; }
-.action { display: block; margin-bottom: 0.25rem; }
-.action input { width: 1.1rem; height: 1.1rem; margin-right: 0.4rem; }
-.action.done { color: #666; text-decoration: line-through; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+.topbar-inner, main { max-width: 1100px; margin: 0 auto; padding: var(--space-4) var(--space-5); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.logo { color: var(--accent); flex: none; }
+h1 { font-size: 1.35rem; line-height: 1.2; margin: 0; }
+.subtitle { margin: var(--space-1) 0 0; color: var(--muted); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.badge {
+  font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+  border-radius: var(--radius-pill); padding: 0 var(--space-3);
+}
+.date-field { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font-weight: 600; }
+input[type="date"] {
+  font: inherit; color: var(--text); background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-bottom: var(--space-5); }
+.stat-card, .patient-card, .error-card {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.stat-card { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; }
+.stat-num { font-size: 2.25rem; font-weight: 700; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.error-card { padding: var(--space-4) var(--space-5); border-left: 6px solid var(--red); color: var(--red); font-weight: 600; margin-bottom: var(--space-4); }
+
+#board { display: flex; flex-direction: column; gap: var(--space-3); }
+.patient-card { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-4); padding: var(--space-4); align-items: start; }
+.patient-card.no-gaps { background: #fbfbfc; box-shadow: none; }
+.time-block {
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 1.25rem; text-align: center;
+  border-radius: var(--radius-sm); padding: var(--space-3) var(--space-2); font-variant-numeric: tabular-nums;
+}
+.no-gaps .time-block { background: var(--gray-bg); color: var(--gray); }
+.patient-name { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.muted { color: var(--muted); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.chip { font-size: 13px; font-weight: 600; border-radius: var(--radius-pill); padding: 2px var(--space-3); color: var(--gray); background: var(--gray-bg); }
+.chip-awv_due { color: var(--indigo); background: var(--indigo-bg); }
+.chip-a1c_overdue { color: var(--amber); background: var(--amber-bg); }
+.chip-recent_acute_visit { color: var(--red); background: var(--red-bg); }
+.none { color: var(--muted); margin: 0; }
+
+.action {
+  display: flex; align-items: center; gap: var(--space-3); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card);
+  padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); min-height: 44px;
+}
+.action:hover { border-color: var(--accent); }
+.action:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.action input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; }
+.action .action-text { flex: 1; }
+.action .done-tag { display: none; font-size: 13px; font-weight: 600; color: var(--done); align-items: center; gap: var(--space-1); }
+.action.done { background: var(--done-bg); cursor: default; }
+.action.done .action-text { text-decoration: line-through; color: var(--muted); }
+.action.done .done-tag { display: inline-flex; }
+
+@media (max-width: 720px) {
+  .topbar-inner, main { padding: var(--space-3) var(--space-4); }
+  .stats { gap: var(--space-2); }
+  .stat-card { padding: var(--space-3); }
+  .stat-num { font-size: 1.75rem; }
+  .patient-card { grid-template-columns: 1fr; }
+  .time-block { justify-self: start; padding: var(--space-2) var(--space-4); }
+}
