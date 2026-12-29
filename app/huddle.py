@@ -1,7 +1,7 @@
 """Run the care-gap rules for one clinic day and write huddle items."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 
 from app import rules as rules_mod
 
@@ -31,6 +31,83 @@ def patient_record(conn, patient_id):
         "conditions": conditions,
         "observations": observations,
     }
+
+
+def _display_name(conn, rtype, rid):
+    """'Prefix Given Family' from the raw FHIR resource, or the id if it has no name."""
+    row = conn.execute(
+        "SELECT payload FROM raw_fhir_resources WHERE resource_type = ? AND resource_id = ?", (rtype, rid)
+    ).fetchone()
+    names = (json.loads(row[0]).get("name") or []) if row else []
+    if not names:
+        return rid
+    n = names[0]
+    parts = [*n.get("prefix", []), *n.get("given", []), n.get("family", "")]
+    return " ".join(p for p in parts if p) or rid
+
+
+def _item(row):
+    return {
+        "id": row[0],
+        "rule_id": row[1],
+        "rule_version": row[2],
+        "action": row[3],
+        "status": row[4],
+        "done_at": row[5],
+    }
+
+
+ITEM_COLUMNS = "rowid, rule_id, rule_version, action, status, done_at"
+
+
+def huddle_view(conn, huddle_date):
+    """Run the rules for the date, then return its appointments in time order with their items."""
+    run_huddle(conn, huddle_date)
+    on = date.fromisoformat(huddle_date)
+    appointments = []
+    rows = conn.execute(
+        "SELECT a.id, a.start_time, a.patient_id, a.practitioner_id, p.birth_date"
+        " FROM appointments a LEFT JOIN patients p ON p.id = a.patient_id"
+        " WHERE a.start_time LIKE ? ORDER BY a.start_time, a.id",
+        (huddle_date + "%",),
+    ).fetchall()
+    for appointment_id, start, patient_id, practitioner_id, birth in rows:
+        try:
+            born = date.fromisoformat(birth or "")
+            age = on.year - born.year - ((on.month, on.day) < (born.month, born.day))
+        except ValueError:
+            age = None
+        items = conn.execute(
+            f"SELECT {ITEM_COLUMNS} FROM huddle_items"
+            " WHERE huddle_date = ? AND appointment_id = ? ORDER BY rowid",
+            (huddle_date, appointment_id),
+        ).fetchall()
+        appointments.append(
+            {
+                "appointment_id": appointment_id,
+                "time": start,
+                "patient_id": patient_id,
+                "patient_name": _display_name(conn, "Patient", patient_id),
+                "age": age,
+                "practitioner": _display_name(conn, "Practitioner", practitioner_id),
+                "items": [_item(r) for r in items],
+            }
+        )
+    return {"date": huddle_date, "appointments": appointments}
+
+
+def mark_done(conn, item_id):
+    """Set an item to done and stamp done_at (UTC). A second call keeps the first done_at.
+
+    Returns the updated item dict, or None if there is no such item.
+    """
+    conn.execute(
+        "UPDATE huddle_items SET status = 'done', done_at = ? WHERE rowid = ? AND status = 'open'",
+        (datetime.now(UTC).isoformat(timespec="seconds"), item_id),
+    )
+    conn.commit()
+    row = conn.execute(f"SELECT {ITEM_COLUMNS} FROM huddle_items WHERE rowid = ?", (item_id,)).fetchone()
+    return _item(row) if row else None
 
 
 def run_huddle(conn, huddle_date, rules=None):
