@@ -20,8 +20,31 @@ which the page selects by default.
 
 ## Architecture
 
-```text
-FHIR JSON -> raw table -> clinical tables -> rules -> huddle_items -> API -> board
+```mermaid
+flowchart TB
+    subgraph SRC ["1 · Source"]
+        direction LR
+        SEED["make seed"] --> BUNDLE["FHIR R4 Bundle<br/>(synthetic)"]
+    end
+    subgraph INGEST ["2 · Ingest"]
+        direction LR
+        LOAD["scripts/load.py"] -->|"store as received"| RAW[("raw_fhir_resources")]
+        RAW -->|"normalize"| CLIN[("clinical tables<br/>patients, appointments,<br/>conditions, observations,<br/>encounters")]
+        RAW -. "fix a mapping, re-run<br/>without calling the EHR" .-> CLIN
+    end
+    subgraph RULES ["3 · Rules"]
+        direction LR
+        CFG["rules/care_gaps.json<br/>(versioned)"] --> ENGINE["rules engine<br/>app/rules.py"] --> ITEMS[("huddle_items")]
+    end
+    subgraph SERVE ["4 · Serve"]
+        direction LR
+        API["FastAPI<br/>GET /huddle<br/>POST /items/{id}/done"] --> BOARD["huddle board<br/>app/static/"]
+    end
+    SRC --> INGEST --> RULES --> SERVE
+    classDef store fill:#ecfdf5,stroke:#0f766e,color:#134e4a
+    classDef step fill:#ffffff,stroke:#94a3b8,color:#0f172a
+    class RAW,CLIN,ITEMS store
+    class SEED,BUNDLE,LOAD,CFG,ENGINE,API,BOARD step
 ```
 
 Each step is described in [docs/architecture.md](docs/architecture.md).

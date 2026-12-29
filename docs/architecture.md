@@ -2,8 +2,31 @@
 
 One direction, no loops. Each step keeps its input, so any later step can be rebuilt from an earlier one.
 
-```text
-FHIR JSON  ->  raw table  ->  clinical tables  ->  rules  ->  huddle_items  ->  API  ->  board
+```mermaid
+flowchart TB
+    subgraph SRC ["1 · Source"]
+        direction LR
+        SEED["make seed"] --> BUNDLE["FHIR R4 Bundle<br/>(synthetic)"]
+    end
+    subgraph INGEST ["2 · Ingest"]
+        direction LR
+        LOAD["scripts/load.py"] -->|"store as received"| RAW[("raw_fhir_resources")]
+        RAW -->|"normalize"| CLIN[("clinical tables<br/>patients, appointments,<br/>conditions, observations,<br/>encounters")]
+        RAW -. "fix a mapping, re-run<br/>without calling the EHR" .-> CLIN
+    end
+    subgraph RULES ["3 · Rules"]
+        direction LR
+        CFG["rules/care_gaps.json<br/>(versioned)"] --> ENGINE["rules engine<br/>app/rules.py"] --> ITEMS[("huddle_items")]
+    end
+    subgraph SERVE ["4 · Serve"]
+        direction LR
+        API["FastAPI<br/>GET /huddle<br/>POST /items/{id}/done"] --> BOARD["huddle board<br/>app/static/"]
+    end
+    SRC --> INGEST --> RULES --> SERVE
+    classDef store fill:#ecfdf5,stroke:#0f766e,color:#134e4a
+    classDef step fill:#ffffff,stroke:#94a3b8,color:#0f172a
+    class RAW,CLIN,ITEMS store
+    class SEED,BUNDLE,LOAD,CFG,ENGINE,API,BOARD step
 ```
 
 1. **FHIR JSON**: a FHIR R4 Bundle (`data/fhir/demo_bundle.json`, synthetic, written by `make seed`).
@@ -22,3 +45,50 @@ FHIR JSON  ->  raw table  ->  clinical tables  ->  rules  ->  huddle_items  ->  
 
 The board only ever reads `huddle_items` through the API. Display names come from the raw JSON, so the
 clinical tables hold no names.
+
+## Request flow
+
+```mermaid
+sequenceDiagram
+    actor Staff
+    participant Board as Huddle board
+    participant API as FastAPI
+    participant DB as SQLite
+    Staff->>Board: Open the board
+    Board->>API: GET /huddle?date=
+    API->>API: Run the rules for that date (idempotent)
+    API->>DB: Read huddle_items
+    DB-->>API: Items for each appointment
+    API-->>Board: Appointments with items
+    Board-->>Staff: Show cards
+    Staff->>Board: Tick an action
+    Board->>API: POST /items/{id}/done
+    API->>DB: Save the item as done
+    API-->>Board: Updated item
+```
+
+## In production (not built)
+
+Nothing below exists in this repo. It shows where the demo could go next.
+
+```mermaid
+---
+title: "In production (not built)"
+---
+flowchart LR
+    ADAPT["EHR adapters: athena, eClinicalWorks, Epic (not built)"]
+    SMART["SMART Backend Services (not built)"]
+    PULL["Nightly incremental pulls (not built)"]
+    PG[("PostgreSQL (not built)")]
+    RULES2["Same rules (not built)"]
+    BOARD2["Huddle board (not built)"]
+    WH[("Reporting warehouse (not built)")]
+    ADAPT -->|"auth"| SMART
+    SMART --> PULL
+    PULL --> PG
+    PG --> RULES2
+    RULES2 --> BOARD2
+    PG -->|"cross-clinic reporting"| WH
+    classDef notbuilt stroke-dasharray: 5 5
+    class ADAPT,SMART,PULL,PG,RULES2,BOARD2,WH notbuilt
+```
