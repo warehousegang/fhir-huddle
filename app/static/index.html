@@ -18,7 +18,11 @@
           <p class="subtitle">Morning huddle <span class="badge">Synthetic demo data</span></p>
         </div>
       </div>
-      <label class="date-field">Date <input type="date" id="date" value="2027-01-04"></label>
+      <div class="date-field">
+        <button type="button" class="arrow" id="prev-day" aria-label="Previous day"><span aria-hidden="true">&#8249;</span></button>
+        <label class="date-label">Date <input type="date" id="date" value="2027-01-04"></label>
+        <button type="button" class="arrow" id="next-day" aria-label="Next day"><span aria-hidden="true">&#8250;</span></button>
+      </div>
     </div>
   </header>
   <main>
@@ -27,7 +31,14 @@
       <div class="stat-card"><span class="stat-num" id="stat-gaps">–</span><span class="stat-label">Patients with gaps</span></div>
       <div class="stat-card"><span class="stat-num" id="stat-open">–</span><span class="stat-label">Open actions</span></div>
     </section>
-    <div id="error" class="error-card" role="alert" hidden></div>
+    <section class="filters" aria-label="Filters">
+      <label class="toggle"><input type="checkbox" id="only-gaps"> Only patients with gaps</label>
+      <label class="select-field">Practitioner
+        <select id="practitioner"><option value="">All practitioners</option></select>
+      </label>
+      <p id="save-error" class="inline-error" role="alert" hidden></p>
+    </section>
+    <div id="error"class="error-card" role="alert" hidden></div>
     <section id="board" aria-label="Appointments"></section>
   </main>
   <script src="/static/app.js"></script>

@@ -39,6 +39,21 @@ def test_page_has_three_stat_cards_and_demo_badge():
     assert "Morning huddle" in page
 
 
+def test_page_has_day_arrows_toggle_and_practitioner_select():
+    page = client.get("/").text
+    assert 'id="prev-day"' in page and 'aria-label="Previous day"' in page
+    assert 'id="next-day"' in page and 'aria-label="Next day"' in page
+    assert 'id="only-gaps"' in page and "Only patients with gaps" in page
+    assert 'id="practitioner"' in page and "All practitioners" in page
+
+
+def test_app_js_has_empty_state_and_save_failed_messages():
+    js = client.get("/static/app.js").text
+    assert "No appointments on this day" in js
+    assert "Couldn't save. Try again." in js
+    assert "All done" in js
+
+
 def test_app_js_maps_rule_ids_to_labels():
     js = client.get("/static/app.js").text
     for rule_id, label in (
