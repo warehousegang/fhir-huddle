@@ -3,22 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morning huddle</title>
+  <title>Morning huddle · Lakeside Family Medicine</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Morning huddle</h1>
-    <label>Date <input type="date" id="date" value="2027-01-04"></label>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/>
+        </svg>
+        <div>
+          <h1>Lakeside Family Medicine</h1>
+          <p class="subtitle">Morning huddle <span class="badge">Synthetic demo data</span></p>
+        </div>
+      </div>
+      <label class="date-field">Date <input type="date" id="date" value="2027-01-04"></label>
+    </div>
   </header>
-  <p id="summary" aria-live="polite"></p>
-  <p id="error" role="alert" hidden></p>
-  <table id="board">
-    <thead>
-      <tr><th>Time</th><th>Patient</th><th>Practitioner</th><th>Care gaps</th><th>Actions</th></tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <main>
+    <section class="stats" aria-label="Summary" aria-live="polite">
+      <div class="stat-card"><span class="stat-num" id="stat-scheduled">–</span><span class="stat-label">Patients scheduled</span></div>
+      <div class="stat-card"><span class="stat-num" id="stat-gaps">–</span><span class="stat-label">Patients with gaps</span></div>
+      <div class="stat-card"><span class="stat-num" id="stat-open">–</span><span class="stat-label">Open actions</span></div>
+    </section>
+    <div id="error" class="error-card" role="alert" hidden></div>
+    <section id="board" aria-label="Appointments"></section>
+  </main>
   <script src="/static/app.js"></script>
 </body>
 </html>
