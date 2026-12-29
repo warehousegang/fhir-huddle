@@ -54,6 +54,22 @@ h1 { font-size: 1.35rem; line-height: 1.2; margin: 0; }
   border-radius: var(--radius-pill); padding: 0 var(--space-3);
 }
 .date-field { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font-weight: 600; }
+.date-label { display: flex; align-items: center; gap: var(--space-2); }
+.arrow {
+  font: inherit; font-size: 1.4rem; line-height: 1; color: var(--accent); background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); min-width: 44px; min-height: 44px; cursor: pointer;
+}
+.arrow:hover { border-color: var(--accent); background: var(--accent-soft); }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+.toggle, .select-field { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--text); min-height: 44px; }
+.toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+select {
+  font: inherit; color: var(--text); background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
+}
+.inline-error { margin: 0; color: var(--red); font-weight: 600; }
+.all-done { font-size: 13px; font-weight: 700; color: var(--done); background: var(--done-bg); border-radius: var(--radius-pill); padding: 2px var(--space-3); display: inline-block; margin: 0 0 var(--space-2); }
+.empty-card { background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius); padding: var(--space-6); text-align: center; color: var(--muted); font-weight: 600; }
 input[type="date"] {
   font: inherit; color: var(--text); background: var(--card);
   border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
