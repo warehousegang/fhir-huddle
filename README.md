@@ -5,6 +5,13 @@
 FHIR Huddle loads synthetic FHIR R4 data into SQLite and runs versioned care-gap rules for one clinic day.
 A board lists that day's appointments with the open gaps for each patient, and staff mark each action done.
 
+![The huddle board for the demo day, 2027-01-04: stat cards, then one card per appointment with colored care-gap chips and actions to tick off](docs/img/board.png)
+
+The board shows three counts at the top (patients scheduled, patients with gaps, open actions), then one card
+per appointment in time order. Each care gap has its own colored chip, and each action can be ticked off; the
+counts update as you go. Arrows step through days, and filters narrow the list to patients with gaps or to
+one practitioner.
+
 All data is synthetic. There is no real patient data anywhere in this repo.
 
 ## How to run
